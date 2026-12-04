@@ -680,10 +680,12 @@ table.ag tr:nth-child(even) td{background:color-mix(in srgb,var(--mint) 45%,var(
   // Campaign inbox that receives "Join us" sign-ups (sent through formsubmit.co).
   // The form stays hidden until an address is set here.
   const JOIN_EMAIL = 'mlkadesanya1@gmail.com';
+  // Google Apps Script web app URL that appends sign-ups to the Google Sheet. When set, it is used instead of email.
+  const JOIN_SHEET_URL = '';
   const form = document.getElementById('joinForm');
   const ok = document.getElementById('ok');
   const say = (t) => { ok.style.display = 'block'; ok.textContent = t; };
-  if (JOIN_EMAIL) form.hidden = false;
+  if (JOIN_EMAIL || JOIN_SHEET_URL) form.hidden = false;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('f-name').value.trim();
@@ -695,17 +697,18 @@ table.ag tr:nth-child(even) td{background:color-mix(in srgb,var(--mint) 45%,var(
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
-      const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(JOIN_EMAIL), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: 'New supporter: ' + name + ' (' + lga + ')',
-          _template: 'table',
-          name, phone, lga,
-          ward: document.getElementById('f-ward').value.trim(),
-          interests: [...form.querySelectorAll('input[name=interest]:checked')].map((c) => c.value).join(', ') || 'none ticked'
-        })
-      });
+      const data = {
+        name, phone, lga,
+        ward: document.getElementById('f-ward').value.trim(),
+        interests: [...form.querySelectorAll('input[name=interest]:checked')].map((c) => c.value).join(', ') || 'none ticked'
+      };
+      const res = JOIN_SHEET_URL
+        ? await fetch(JOIN_SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+        : await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(JOIN_EMAIL), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ _subject: 'New supporter: ' + name + ' (' + lga + ')', _template: 'table', ...data })
+          });
       if (!res.ok) throw new Error(res.status);
       form.reset();
       say('Thank you, ' + name.split(' ')[0] + '. Your details have reached the campaign team.');
