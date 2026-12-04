@@ -542,6 +542,7 @@ input,select{font:16px 'Source Serif 4',Georgia,serif;min-height:48px;padding:10
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .checks{display:flex;flex-wrap:wrap;gap:8px}.checks label{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);padding:10px 14px;border-radius:999px;font-weight:600;cursor:pointer;min-height:44px}
 .checks input{width:18px;height:18px;min-height:0;margin:0}
+.consent{display:flex;align-items:flex-start;gap:10px;font:500 15px/1.45 'Source Serif 4',Georgia,serif;cursor:pointer}.consent input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px}
 .ok{display:none;background:#fff;color:var(--deep);padding:18px 20px;border-radius:8px;font:700 17px/1.4 Montserrat,Arial,sans-serif}
 .ballot{display:flex;gap:16px;align-items:center;background:#fff;color:var(--deep);padding:16px 18px;border-radius:8px;margin-top:26px}
 .ballot img{width:72px;height:72px;flex:none}.ballot p{font:800 16px/1.35 Montserrat,Arial,sans-serif}
@@ -570,7 +571,8 @@ input,select{font:16px 'Source Serif 4',Georgia,serif;min-height:48px;padding:10
           </div></div>
         <button class="btn white" type="submit" style="justify-self:start">Count me in</button>
         <p class="ok" id="ok" role="status"></p>
-        <p style="font-size:14px;opacity:.9">Preview form: your details are not sent anywhere yet.</p>
+        <label class="consent"><input type="checkbox" id="f-consent" required><span>I agree that the Adéwálé for Remo campaign may store these details and contact me by phone or WhatsApp about the campaign. I can ask for my details to be deleted at any time.</span></label>
+        <input type="text" name="_honey" id="f-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       </form>
       <div class="ballot"><img src="assets/img/logo-lp.png" alt="Labour Party (LP) logo"><p>On election day, look for the LABOUR PARTY (LP) logo on the House of Representatives ballot.</p></div>
     </div>
@@ -675,22 +677,42 @@ table.ag tr:nth-child(even) td{background:color-mix(in srgb,var(--mint) 45%,var(
 
 <script>
 {
+  // Campaign inbox that receives "Join us" sign-ups (sent through formsubmit.co).
+  // The form stays hidden until an address is set here.
+  const JOIN_EMAIL = '';
   const form = document.getElementById('joinForm');
   const ok = document.getElementById('ok');
-  form.addEventListener('submit', (e) => {
+  const say = (t) => { ok.style.display = 'block'; ok.textContent = t; };
+  if (JOIN_EMAIL) form.hidden = false;
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('f-name').value.trim();
     const phone = document.getElementById('f-phone').value.trim();
     const lga = document.getElementById('f-lga').value;
-    if (!name || !phone || !lga) {
-      ok.style.display = 'block';
-      ok.textContent = 'Please add your name, phone number and local government.';
-      return;
+    if (!name || !phone || !lga) return say('Please add your name, phone number and local government.');
+    if (!document.getElementById('f-consent').checked) return say('Please tick the box to agree before sending.');
+    if (document.getElementById('f-honey').value) return;
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(JOIN_EMAIL), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'New supporter: ' + name + ' (' + lga + ')',
+          _template: 'table',
+          name, phone, lga,
+          ward: document.getElementById('f-ward').value.trim(),
+          interests: [...form.querySelectorAll('input[name=interest]:checked')].map((c) => c.value).join(', ') || 'none ticked'
+        })
+      });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      say('Thank you, ' + name.split(' ')[0] + '. Your details have reached the campaign team.');
+    } catch (err) {
+      say('Sorry, that did not send. Please check your connection and try again.');
     }
-    // DEVELOPER: send {name, phone, lga, ward, interests} to the campaign database or CRM here.
-    ok.style.display = 'block';
-    ok.textContent = 'Thank you, ' + name.split(' ')[0] + '. In the live site, this is where your details reach the campaign team.';
-    form.querySelectorAll('input, select, button').forEach((el) => { if (el.type !== 'submit') el.disabled = false; });
+    btn.disabled = false; btn.textContent = 'Count me in';
   });
 }
 </script>
