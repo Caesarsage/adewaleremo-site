@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#C8102E">
 <title>Adéwálé for Remo</title>
 <meta name="description" content="A Bold New Vision for Remo, 2027–2031. The plan of Michael Adéwálé Adesanya, Labour Party candidate for the House of Representatives, Ikenne / Sagamu / Remo North Federal Constituency.">
 <meta property="og:title" content="Adéwálé for Remo: A Bold New Vision for Remo">
@@ -23,8 +25,7 @@
    PICTURE: Michael's own photos in Remo: classrooms, markets, clinics, streets.
    COLOUR and TYPE: Labour Party red and green in flat fields on warm paper; Montserrat 900 headlines, Source Serif 4 body.
    LAYOUT: full-width colour bands, one idea per band, content to 1200px, stacks to one column under 760px. */
-:root{color-scheme:light dark;--red:#C8102E;--green:#0B6E37;--deep:#0A3D22;--paper:light-dark(#FBF8F1,#0E1A13);--card:light-dark(#FFFFFF,#15251B);--ink:light-dark(#1B1F1C,#EEF2EE);--body:light-dark(#3A403C,#C9D3CC);--muted:light-dark(#5A615C,#9EAAA2);--line:light-dark(#DDD5C4,#2A3B30);--tint:light-dark(#FBE9EB,#2A1418);--mint:light-dark(#E7F0E8,#12301F)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--red:#C8102E;--green:#0B6E37;--deep:#0A3D22;--paper:light-dark(#FBF8F1,#0E1A13);--card:light-dark(#FFFFFF,#15251B);--ink:light-dark(#1B1F1C,#EEF2EE);--body:light-dark(#3A403C,#C9D3CC);--muted:light-dark(#5A615C,#9EAAA2);--line:light-dark(#DDD5C4,#2A3B30);--tint:light-dark(#FBE9EB,#2A1418);--mint:light-dark(#E7F0E8,#12301F)}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 'Source Serif 4',Georgia,serif;overflow-x:clip}
 h1,h2,h3,.m{font-family:Montserrat,Arial,sans-serif}h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;letter-spacing:-.01em}
@@ -48,8 +49,7 @@ p{margin:0;text-wrap:pretty}img{display:block;max-width:100%}a{color:inherit}
 header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{max-width:1200px;margin:0 auto;padding:10px max(5vw,18px);display:flex;align-items:center;gap:20px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}.brand img{width:62px;height:auto}
-.brand span{font:900 15px/1.05 Montserrat,Arial,sans-serif;color:var(--deep)}:root[data-theme=dark] .brand span{color:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .brand span{color:#fff}}
+.brand span{font:900 15px/1.05 Montserrat,Arial,sans-serif;color:var(--deep)}
 nav.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 nav.links a{flex:none;padding:12px 12px;font:700 15px Montserrat,Arial,sans-serif;text-decoration:none;color:var(--body);border-radius:8px}
 nav.links a:hover{color:var(--red)}
@@ -59,7 +59,7 @@ nav.links a:hover{color:var(--red)}
 <div class="flag" aria-hidden="true"><i></i><i></i></div>
 <header class="top">
   <div class="bar">
-    <a class="brand" href="#top" aria-label="Adéwálé for Remo, home"><img src="assets/img/logo-adewale-for-remo.png" alt=""><span>ADÉWÁLÉ<br>FOR REMO</span></a>
+    <a class="brand" href="#top" aria-label="Adéwálé for Remo, home"><img src="assets/img/logo-adewale-for-remo.png" alt=""></a>
     <nav class="links" aria-label="Main">
       <a href="#story">My story</a><a href="#plan">The plan</a><a href="#programmes">Programmes</a><a href="#accountability">Accountability</a><a href="#townhalls">Town halls</a><a href="#join">Join us</a>
     </nav>
@@ -607,6 +607,71 @@ details p{font-size:14px;line-height:1.6;margin-top:8px}
     <p style="font-size:14px">© 2026 Adéwálé for Remo. All rights reserved.</p>
   </div>
 </footer>
+
+<!-- ============ POLISH (loaded last so it wins the cascade) ============ -->
+<style>
+/* type: nothing smaller than 15px, kickers set as labels */
+.kick,.label,.pbanner .num{font-size:13px;letter-spacing:.09em;text-transform:uppercase}
+.pbanner .num{opacity:1;display:inline-flex;align-items:center;gap:10px}
+.pbanner .num::before{content:"";width:28px;height:3px;background:#fff}
+.stats span,.targets span,.pillars em,.with,.commit i,.targets i,.ycards i{font-size:16px}
+.commit i,.targets i,.ycards i{font-size:15px}
+.src,details p,.plist em{font-size:15px}
+.pillars b{opacity:.8}
+/* header */
+.brand img{width:74px}
+nav.links::-webkit-scrollbar{display:none}
+nav.links a{transition:background .15s,color .15s}
+nav.links a:hover{background:var(--tint)}
+/* hero: depth on the red field, stronger name block */
+.hero{background:linear-gradient(140deg,#D2142F 0%,#C8102E 45%,#A80C25 100%)}
+.hero .txt{position:relative}
+.hero h1{letter-spacing:-.02em;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.hero .who{border-left:5px solid #fff;padding-left:16px}
+.hero figure::after{content:"";position:absolute;inset:auto 0 0 0;height:10px;background:linear-gradient(90deg,var(--red) 50%,var(--green) 50%)}
+.lp{box-shadow:0 6px 20px rgba(0,0,0,.25)}
+/* buttons */
+.btn{transition:transform .15s,box-shadow .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn.solid:hover{background:#A80C25;border-color:#A80C25}
+.hero .btn:not(.white):hover,.mani .btn:not(.white):hover{background:#fff;color:var(--red)}
+/* cards: soft corners and lift instead of hard boxes */
+.tools div,.targets div,.commit div,.plist div,.th div{border-radius:10px;box-shadow:0 1px 2px rgba(27,31,28,.05),0 6px 18px rgba(27,31,28,.06)}
+.th div{border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pillars a{border-radius:12px;box-shadow:0 8px 22px rgba(27,31,28,.14);transition:transform .2s,box-shadow .2s}
+.pillars a:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(27,31,28,.22)}
+.pillars a::after{content:"See the plan \2192";font:800 14px Montserrat,Arial,sans-serif;margin-top:6px}
+.years{border-radius:12px;overflow:hidden}
+.quote,.under,.notice,.tracker,.safe div,.ycards div{border-radius:10px}
+.quote{border-left:8px solid #8E0A1F}.under{border-left:8px solid var(--deep)}
+.problem{border-radius:0 0 10px 10px}.two .problem,#agriculture .problem{border-radius:10px}
+.story figure,.today figure,.split figure,.two figure,.youth figure,.join figure{border-radius:12px;box-shadow:0 14px 34px rgba(27,31,28,.18)}
+.wide{border-radius:12px 12px 0 0}
+table.ag{border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(27,31,28,.06)}
+table.ag tr:nth-child(even) td{background:color-mix(in srgb,var(--mint) 45%,var(--card))}
+/* programmes: 3 x 2 instead of 4 + 2 orphans */
+@media(min-width:900px){.plist{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* stats strip */
+.stats b{color:#fff}.stats div{padding-block:30px}
+/* manifesto band */
+.mani{background:radial-gradient(120% 140% at 50% 0%,#0F5230 0%,var(--deep) 60%)}
+/* scroll reveal (only when JS adds .rv; skipped for reduced motion) */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+</style>
+<script>
+{
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if ('IntersectionObserver' in window && !mq.matches) {
+    const els = document.querySelectorAll('.band h2,.pbanner h2,.pillars a,.tools div,.targets div,.commit div,.plist div,.th div,.safe div,.ycards div,.gaps div,.quote,.under,.problem,.years,table.ag,section figure:not(.hero figure)');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el) => { el.classList.add('rv'); io.observe(el); });
+    setTimeout(() => els.forEach((el) => el.classList.add('in')), 6000 * 10);
+  }
+}
+</script>
 
 <script>
 {
